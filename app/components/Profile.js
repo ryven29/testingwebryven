@@ -60,7 +60,7 @@ const Profile = () => {
               src={imgSrc}
               alt="Fikri Profile"
               className="w-full h-full object-cover comic-avatar-img"
-              onError={() => setImgSrc("https://files.catbox.moe/tmobkc.png")}
+              onError={() => setImgSrc("https://files.catbox.moe/zkhaik.jpg")}
             />
           </div>
           <span
@@ -71,13 +71,13 @@ const Profile = () => {
               transform: "rotate(-6deg)",
             }}
           >
-            INK!
+            Owner
           </span>
         </div>
 
         {/* Name + Monochrome Verified */}
         <h1 className="comic-font-display text-3xl text-white mt-4 flex items-center justify-center tracking-wider">
-          <span>Fikri</span>
+          <span>Ryven</span>
           <RiVerifiedBadgeFill
             className="inline text-white ml-1.5 text-lg"
             aria-label="Verified"
