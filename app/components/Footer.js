@@ -11,12 +11,12 @@ const Footer = () => {
       <div className="comic-panel-sm inline-flex items-center justify-center gap-2 px-4 py-2">
         <PiStarFourFill className="text-white text-xs" />
         <p className="comic-font-mono text-xs font-bold uppercase tracking-wider text-white">
-          Ryven • © 2025.
+          Ryven • © 2026.
         </p>
         <PiStarFourFill className="text-white text-xs" />
       </div>
       <p className="comic-font-mono text-xs mt-3 text-white opacity-75">
-        — TO BE CONTINUED —
+        — Thank You For Visiting! —
       </p>
     </footer>
   )
