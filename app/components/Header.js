@@ -35,7 +35,7 @@ const Header = () => {
       >
         <div className="max-w-3xl mx-auto flex justify-between items-center">
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-            <Link href="/" className="inline-flex items-center gap-2.5">
+            <Link href="/" className="inline-flex items-center">
               <span
                 className="bg-white text-black px-3 py-1 text-xl leading-none inline-flex items-center"
                 style={{
@@ -45,12 +45,6 @@ const Header = () => {
                 }}
               >
                 <Typing />
-              </span>
-              <span
-                className="hidden sm:inline-block comic-font-mono text-xs font-bold uppercase px-2 py-0.5 bg-black text-white"
-                style={{ border: "2px solid #ffffff" }}
-              >
-                VOL.01
               </span>
             </Link>
           </motion.div>
