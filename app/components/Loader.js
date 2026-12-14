@@ -60,7 +60,7 @@ const Loading = ({ onLoadComplete }) => {
             RYVEN
           </p>
           <p className="comic-font-mono text-xs text-white uppercase mt-1">
-            Bio Link Edition
+            Welcome User!
           </p>
         </div>
 
@@ -75,7 +75,7 @@ const Loading = ({ onLoadComplete }) => {
         </div>
 
         <div className="flex items-center justify-between comic-font-mono text-xs font-bold text-white mt-2">
-          <span>INKING PANELS...</span>
+          <span>Please Wait...</span>
           <span>{displayProgress}%</span>
         </div>
       </div>
