@@ -25,7 +25,7 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="min-h-screen comic-page-bg text-black">
+    <main className="min-h-screen comic-page-bg text-white">
       <DocumentTitleTyper />
       {!loadingComplete ? (
         <Loading onLoadComplete={() => setLoadingComplete(true)} />

@@ -10,6 +10,7 @@
 
 body {
   background-color: #000000;
+  color: #ffffff;
   font-family: "Space Grotesk", sans-serif;
 }
 
@@ -61,7 +62,7 @@ body {
   background-size: 30px 30px;
 }
 
-/* ─── Monochrome Comic Book Theme Utilities ────────────────────────────── */
+/* ─── Dark Monochrome Comic Book Theme Utilities ───────────────────────── */
 
 .comic-font-display {
   font-family: "Bangers", cursive;
@@ -77,74 +78,87 @@ body {
 }
 
 .comic-page-bg {
-  background-color: #f4f4f0;
+  background-color: #000000;
   background-image:
-    radial-gradient(#00000024 1.35px, transparent 1.35px),
-    radial-gradient(#00000010 1.35px, #f4f4f0 1.35px);
+    radial-gradient(#ffffff1f 1.3px, transparent 1.3px),
+    radial-gradient(#ffffff0d 1.3px, #000000 1.3px);
   background-size: 16px 16px;
   background-position: 0 0, 8px 8px;
-  color: #000000;
+  color: #ffffff;
 }
 
 .comic-halftone-panel {
-  background-image: radial-gradient(#00000018 1.1px, transparent 1.1px);
-  background-size: 8px 8px;
-}
-
-.comic-halftone-invert {
-  background-color: #000000;
-  background-image: radial-gradient(#ffffff24 1.1px, transparent 1.1px);
+  background-image: radial-gradient(#ffffff18 1.1px, transparent 1.1px);
   background-size: 8px 8px;
 }
 
 .comic-panel {
-  background-color: #ffffff;
-  color: #000000;
-  border: 3px solid #000000;
-  box-shadow: 6px 6px 0px #000000;
+  background-color: #000000;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 6px 6px 0px #ffffff;
 }
 
 .comic-panel-sm {
-  background-color: #ffffff;
-  color: #000000;
-  border: 2.5px solid #000000;
-  box-shadow: 4px 4px 0px #000000;
+  background-color: #000000;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 4px 4px 0px #ffffff;
 }
 
 .comic-card {
-  background-color: #ffffff;
-  color: #000000;
-  border: 3px solid #000000;
-  box-shadow: 5px 5px 0px #000000;
+  background-color: #000000;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 5px 5px 0px #ffffff;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 .comic-card:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0px #000000;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 2px #000000, 7px 7px 0px #ffffff;
 }
 
 .comic-card:active {
   transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0px #000000;
+  box-shadow: 0 0 0 2px #000000, 2px 2px 0px #ffffff;
+}
+
+.comic-card-desc {
+  color: #d4d4d8;
+  transition: color 0.14s ease;
 }
 
 .comic-card:hover .comic-card-desc {
-  color: #d4d4d8;
+  color: #27272a;
+}
+
+.comic-card-icon {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #ffffff;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .comic-card:hover .comic-card-icon {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.comic-card-badge {
   background-color: #ffffff;
   color: #000000;
-  border-color: #ffffff;
+  border: 1.5px solid #ffffff;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .comic-card:hover .comic-card-badge {
-  background-color: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
 }
 
 .comic-arrow {
@@ -155,65 +169,73 @@ body {
   transform: translateX(4px);
 }
 
-.comic-card-desc {
-  color: #3f3f46;
-  transition: color 0.14s ease;
-}
-
-.comic-card-icon {
-  background-color: #000000;
-  color: #ffffff;
-  border: 2px solid #000000;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-}
-
-.comic-card-badge {
-  background-color: #000000;
-  color: #ffffff;
-  border: 1.5px solid #000000;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-}
-
 .comic-btn-icon {
-  background-color: #ffffff;
-  color: #000000;
-  border: 2.5px solid #000000;
-  box-shadow: 3px 3px 0px #000000;
+  background-color: #000000;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 3px 3px 0px #ffffff;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 .comic-btn-icon:hover {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #000000;
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #000000;
+  box-shadow: 0 0 0 2px #000000, 4px 4px 0px #ffffff;
 }
 
 .comic-btn-icon:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #000000;
+  box-shadow: 0 0 0 2px #000000, 1px 1px 0px #ffffff;
 }
 
-.comic-tag {
+.comic-btn-white {
   background-color: #ffffff;
   color: #000000;
   border: 2px solid #000000;
-  box-shadow: 2px 2px 0px #000000;
+  outline: 2px solid #ffffff;
+  box-shadow: 5px 5px 0px #ffffff;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.comic-btn-white:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #ffffff;
+}
+
+.comic-btn-white:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px #ffffff;
+}
+
+.comic-btn-white:disabled {
+  background-color: #27272a;
+  color: #a1a1aa;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 3px 3px 0px #71717a;
+}
+
+.comic-tag {
+  background-color: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 2px 2px 0px #ffffff;
   transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 .comic-tag:hover {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #000000;
   transform: translate(-1px, -1px) rotate(-2deg);
 }
 
 .comic-speech-bubble {
   position: relative;
-  background-color: #ffffff;
-  color: #000000;
-  border: 2.5px solid #000000;
-  box-shadow: 3px 3px 0px #000000;
+  background-color: #000000;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 3px 3px 0px #ffffff;
 }
 
 .comic-speech-bubble::before {
@@ -224,7 +246,7 @@ body {
   transform: translateX(-50%);
   border-width: 0 9px 11px 9px;
   border-style: solid;
-  border-color: transparent transparent #000000 transparent;
+  border-color: transparent transparent #ffffff transparent;
 }
 
 .comic-speech-bubble::after {
@@ -235,13 +257,13 @@ body {
   transform: translateX(-50%);
   border-width: 0 7px 9px 7px;
   border-style: solid;
-  border-color: transparent transparent #ffffff transparent;
+  border-color: transparent transparent #000000 transparent;
 }
 
 .comic-avatar-frame {
-  border: 3px solid #000000;
-  box-shadow: 5px 5px 0px #000000;
-  background-color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 5px 5px 0px #ffffff;
+  background-color: #000000;
 }
 
 .comic-avatar-img {
@@ -255,13 +277,13 @@ body {
 }
 
 .comic-striped-fill {
-  background-color: #000000;
+  background-color: #ffffff;
   background-image: repeating-linear-gradient(
     -45deg,
-    #000000,
-    #000000 8px,
-    #27272a 8px,
-    #27272a 16px
+    #ffffff,
+    #ffffff 8px,
+    #d4d4d8 8px,
+    #d4d4d8 16px
   );
   transition: width 0.15s linear;
 }

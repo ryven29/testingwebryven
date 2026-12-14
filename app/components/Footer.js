@@ -3,19 +3,19 @@ import { PiStarFourFill } from "react-icons/pi"
 
 const Footer = () => {
   return (
-    <footer className="w-full max-w-md mx-auto text-center mt-8 mb-4 px-2">
+    <footer className="w-full max-w-md mx-auto text-center mt-8 mb-4 px-2 text-white">
       <div
-        className="w-full mb-4 opacity-40"
-        style={{ borderTop: "2.5px dashed currentColor" }}
+        className="w-full mb-4 opacity-50"
+        style={{ borderTop: "2.5px dashed #ffffff" }}
       />
       <div className="comic-panel-sm inline-flex items-center justify-center gap-2 px-4 py-2">
-        <PiStarFourFill className="text-black text-xs" />
-        <p className="comic-font-mono text-xs font-bold uppercase tracking-wider text-black">
+        <PiStarFourFill className="text-white text-xs" />
+        <p className="comic-font-mono text-xs font-bold uppercase tracking-wider text-white">
           Ryven • © 2025.
         </p>
-        <PiStarFourFill className="text-black text-xs" />
+        <PiStarFourFill className="text-white text-xs" />
       </div>
-      <p className="comic-font-mono text-xs mt-3 opacity-75">
+      <p className="comic-font-mono text-xs mt-3 text-white opacity-75">
         — TO BE CONTINUED —
       </p>
     </footer>

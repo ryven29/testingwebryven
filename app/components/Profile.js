@@ -46,13 +46,13 @@ const Profile = () => {
       className="w-full max-w-md comic-panel overflow-hidden"
     >
       {/* Top Comic Caption Bar */}
-      <div className="bg-black text-white px-4 py-1.5 flex items-center justify-between comic-font-mono text-xs font-bold uppercase tracking-wider">
+      <div className="bg-white text-black px-4 py-1.5 flex items-center justify-between comic-font-mono text-xs font-bold uppercase tracking-wider">
         <span>PANEL 01 // PROFILE</span>
         <span>★ ISSUE #01</span>
       </div>
 
       {/* Main Profile Panel */}
-      <div className="p-6 comic-halftone-panel bg-white text-black text-center">
+      <div className="p-6 comic-halftone-panel bg-black text-white text-center">
         {/* Comic Portrait */}
         <div className="relative inline-block">
           <div className="comic-avatar-frame w-24 h-24 overflow-hidden mx-auto">
@@ -64,9 +64,10 @@ const Profile = () => {
             />
           </div>
           <span
-            className="absolute -bottom-2 -right-3 bg-black text-white comic-font-display text-xs px-2 py-0.5 tracking-wider"
+            className="absolute -bottom-2 -right-3 bg-white text-black comic-font-display text-xs px-2 py-0.5 tracking-wider"
             style={{
               border: "2px solid #000000",
+              outline: "1.5px solid #ffffff",
               transform: "rotate(-6deg)",
             }}
           >
@@ -75,17 +76,17 @@ const Profile = () => {
         </div>
 
         {/* Name + Monochrome Verified */}
-        <h1 className="comic-font-display text-3xl text-black mt-4 flex items-center justify-center tracking-wider">
+        <h1 className="comic-font-display text-3xl text-white mt-4 flex items-center justify-center tracking-wider">
           <span>Fikri</span>
           <RiVerifiedBadgeFill
-            className="inline text-black ml-1.5 text-lg"
+            className="inline text-white ml-1.5 text-lg"
             aria-label="Verified"
           />
         </h1>
 
         {/* Comic Speech Bubble Bio */}
         <div className="comic-speech-bubble mt-4 px-4 py-2.5 mx-auto max-w-xs">
-          <p className="text-xs sm:text-sm font-semibold text-black leading-snug">
+          <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
             Hi! Thanks for visiting my personal website.
           </p>
         </div>

@@ -27,27 +27,28 @@ const Header = () => {
       className="fixed top-0 left-0 right-0 z-50"
     >
       <nav
-        className="px-4 py-3 bg-white text-black"
+        className="px-4 py-3 bg-black text-white"
         style={{
-          borderBottom: "3px solid #000000",
-          boxShadow: "0 4px 0 #000000",
+          borderBottom: "3px solid #ffffff",
+          boxShadow: "0 4px 0 #ffffff",
         }}
       >
         <div className="max-w-3xl mx-auto flex justify-between items-center">
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-            <Link href="/" className="inline-flex items-center gap-2">
+            <Link href="/" className="inline-flex items-center gap-2.5">
               <span
-                className="bg-black text-white px-3 py-1 text-xl leading-none inline-flex items-center"
+                className="bg-white text-black px-3 py-1 text-xl leading-none inline-flex items-center"
                 style={{
                   border: "2px solid #000000",
-                  boxShadow: "3px 3px 0px #000000",
+                  outline: "2px solid #ffffff",
+                  boxShadow: "3px 3px 0px #ffffff",
                 }}
               >
                 <Typing />
               </span>
               <span
-                className="hidden sm:inline-block comic-font-mono text-xs font-bold uppercase px-2 py-0.5 bg-white text-black"
-                style={{ border: "2px solid #000000" }}
+                className="hidden sm:inline-block comic-font-mono text-xs font-bold uppercase px-2 py-0.5 bg-black text-white"
+                style={{ border: "2px solid #ffffff" }}
               >
                 VOL.01
               </span>
@@ -100,7 +101,7 @@ const Header = () => {
               className="max-w-3xl mx-auto mt-3"
             >
               <div className="comic-panel p-3">
-                <div className="comic-font-mono text-xs font-bold uppercase px-2 pb-2 mb-2 border-b-2 border-black flex items-center justify-between">
+                <div className="comic-font-mono text-xs font-bold uppercase px-2 pb-2 mb-2 border-b-2 border-white flex items-center justify-between text-white">
                   <span>CHAPTERS // MENU</span>
                   <span>★</span>
                 </div>
@@ -110,8 +111,8 @@ const Header = () => {
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 font-bold text-sm text-black bg-white hover:bg-black hover:text-white transition-colors"
-                      style={{ border: "2px solid #000000" }}
+                      className="flex items-center justify-between px-3 py-2 font-bold text-sm text-white bg-black hover:bg-white hover:text-black transition-colors"
+                      style={{ border: "2px solid #ffffff" }}
                     >
                       <span className="flex items-center gap-2">
                         <span className="comic-font-mono text-xs">

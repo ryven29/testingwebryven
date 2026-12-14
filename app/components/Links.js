@@ -54,12 +54,12 @@ const Links = () => {
       {/* Comic Section Header */}
       <div className="flex items-center justify-between mb-3 px-0.5">
         <span
-          className="bg-black text-white px-2.5 py-1 comic-font-mono text-xs font-bold uppercase tracking-wider"
-          style={{ border: "2px solid #000000" }}
+          className="bg-white text-black px-2.5 py-1 comic-font-mono text-xs font-bold uppercase tracking-wider"
+          style={{ border: "2px solid #ffffff" }}
         >
           PANEL 02 // LINKS
         </span>
-        <span className="comic-font-display text-base text-black tracking-wider">
+        <span className="comic-font-display text-base text-white tracking-wider">
           SELECT ACTION!
         </span>
       </div>

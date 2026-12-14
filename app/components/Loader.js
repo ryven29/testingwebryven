@@ -50,23 +50,23 @@ const Loading = ({ onLoadComplete }) => {
   return (
     <div className="fixed inset-0 z-50 comic-page-bg flex items-center justify-center px-4">
       <div className="comic-panel w-full max-w-xs p-5">
-        <div className="bg-black text-white px-2.5 py-1 comic-font-mono text-xs font-bold flex items-center justify-between">
+        <div className="bg-white text-black px-2.5 py-1 comic-font-mono text-xs font-bold flex items-center justify-between">
           <span>ISSUE #01</span>
           <span>LOADING...</span>
         </div>
 
         <div className="text-center my-5">
-          <p className="comic-font-display text-4xl text-black tracking-wider">
+          <p className="comic-font-display text-4xl text-white tracking-wider">
             RYVEN
           </p>
-          <p className="comic-font-mono text-xs text-black uppercase mt-1">
+          <p className="comic-font-mono text-xs text-white uppercase mt-1">
             Bio Link Edition
           </p>
         </div>
 
         <div
-          className="w-full h-5 bg-white p-0.5"
-          style={{ border: "2.5px solid #000000" }}
+          className="w-full h-5 bg-black p-0.5"
+          style={{ border: "2.5px solid #ffffff" }}
         >
           <div
             className="h-full comic-striped-fill"
@@ -74,7 +74,7 @@ const Loading = ({ onLoadComplete }) => {
           />
         </div>
 
-        <div className="flex items-center justify-between comic-font-mono text-xs font-bold text-black mt-2">
+        <div className="flex items-center justify-between comic-font-mono text-xs font-bold text-white mt-2">
           <span>INKING PANELS...</span>
           <span>{displayProgress}%</span>
         </div>
