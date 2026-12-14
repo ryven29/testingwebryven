@@ -1,0 +1,282 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000000;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: #ffffff;
+  transition: width 0.1s linear;
+}
+
+.spinner {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid transparent;
+  border-top: 3px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.grid-bg {
+  background-image: radial-gradient(#90909024 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ─── Monochrome Comic Book Theme Utilities ────────────────────────────── */
+
+.comic-font-display {
+  font-family: "Bangers", cursive;
+  letter-spacing: 0.06em;
+}
+
+.comic-font-sans {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.comic-font-mono {
+  font-family: "Space Mono", monospace;
+}
+
+.comic-page-bg {
+  background-color: #f4f4f0;
+  background-image:
+    radial-gradient(#00000024 1.35px, transparent 1.35px),
+    radial-gradient(#00000010 1.35px, #f4f4f0 1.35px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  color: #000000;
+}
+
+.comic-halftone-panel {
+  background-image: radial-gradient(#00000018 1.1px, transparent 1.1px);
+  background-size: 8px 8px;
+}
+
+.comic-halftone-invert {
+  background-color: #000000;
+  background-image: radial-gradient(#ffffff24 1.1px, transparent 1.1px);
+  background-size: 8px 8px;
+}
+
+.comic-panel {
+  background-color: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.comic-panel-sm {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.comic-card {
+  background-color: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px #000000;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.comic-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #000000;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.comic-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.comic-card:hover .comic-card-desc {
+  color: #d4d4d8;
+}
+
+.comic-card:hover .comic-card-icon {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.comic-card:hover .comic-card-badge {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.comic-arrow {
+  transition: transform 0.14s ease;
+}
+
+.comic-card:hover .comic-arrow {
+  transform: translateX(4px);
+}
+
+.comic-card-desc {
+  color: #3f3f46;
+  transition: color 0.14s ease;
+}
+
+.comic-card-icon {
+  background-color: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.comic-card-badge {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1.5px solid #000000;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.comic-btn-icon {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.comic-btn-icon:hover {
+  background-color: #000000;
+  color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.comic-btn-icon:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.comic-tag {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.comic-tag:hover {
+  background-color: #000000;
+  color: #ffffff;
+  transform: translate(-1px, -1px) rotate(-2deg);
+}
+
+.comic-speech-bubble {
+  position: relative;
+  background-color: #ffffff;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.comic-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 9px 11px 9px;
+  border-style: solid;
+  border-color: transparent transparent #000000 transparent;
+}
+
+.comic-speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 7px 9px 7px;
+  border-style: solid;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+.comic-avatar-frame {
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px #000000;
+  background-color: #ffffff;
+}
+
+.comic-avatar-img {
+  filter: grayscale(100%) contrast(120%);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.comic-avatar-frame:hover .comic-avatar-img {
+  transform: scale(1.06);
+  filter: grayscale(100%) contrast(135%);
+}
+
+.comic-striped-fill {
+  background-color: #000000;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #000000,
+    #000000 8px,
+    #27272a 8px,
+    #27272a 16px
+  );
+  transition: width 0.15s linear;
+}
+
+@keyframes comic-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.comic-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: comic-blink 0.85s steps(2, start) infinite;
+}
