@@ -68,7 +68,7 @@ export default function GlyphicPage() {
                 <Header />
 
                 {/* ── Main Content ── */}
-                <main className="flex-grow flex flex-col items-center justify-center relative pt-28 pb-20 px-4 overflow-hidden glyphic-hero-glow">
+                <main className="flex-grow flex flex-col items-center justify-center relative pt-24 sm:pt-28 pb-16 sm:pb-20 px-3.5 sm:px-4 overflow-hidden glyphic-hero-glow">
                     {/* Decorative blobs */}
                     <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full opacity-10 blur-3xl pointer-events-none"
                         style={{ background: 'radial-gradient(circle, #a855f7, transparent)' }} />
@@ -82,7 +82,7 @@ export default function GlyphicPage() {
                         className="text-center max-w-3xl mx-auto w-full z-10"
                     >
                         {/* Title */}
-                        <h1 className="text-5xl md:text-7xl font-bold mb-4 gradient-text-glyphic leading-tight">
+                        <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 gradient-text-glyphic leading-tight">
                             GLYPHIC
                         </h1>
 
@@ -160,7 +160,7 @@ export default function GlyphicPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.6 }}
-                            className="mt-12 text-left p-8 rounded-2xl"
+                            className="mt-10 sm:mt-12 text-left p-5 sm:p-8 rounded-2xl"
                             style={{
                                 background: 'rgba(255,255,255,0.03)',
                                 border: '1px solid rgba(255,255,255,0.08)',

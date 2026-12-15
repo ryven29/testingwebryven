@@ -1,8 +1,8 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import {
   Gamepad2,
   Shield,
@@ -17,6 +17,24 @@ import {
 
 const RyvenStore = () => {
   const [selectedGame, setSelectedGame] = useState("mobile-legends")
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMenuOpen(false)
+      }
+    }
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [])
+
+  const storeNavLinks = [
+    { href: "#games", code: "01", label: "Games" },
+    { href: "#why-us", code: "02", label: "Mengapa Kami" },
+    { href: "#testimonials", code: "03", label: "Testimoni" },
+    { href: "#contact", code: "04", label: "Kontak" },
+  ]
 
   const games = {
     "mobile-legends": {
@@ -144,53 +162,39 @@ const RyvenStore = () => {
           boxShadow: "0 4px 0 #ffffff",
         }}
       >
-        <div className="container mx-auto px-4 sm:px-6 py-3.5">
-          <div className="flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-3">
+          <div className="flex items-center justify-between gap-3">
             <motion.div
-              className="flex items-center space-x-3"
+              className="flex items-center space-x-2.5 sm:space-x-3"
               whileHover={{ scale: 1.03 }}
             >
               <span
-                className="bg-white text-black p-1.5 inline-flex items-center justify-center"
+                className="bg-white text-black p-1 sm:p-1.5 inline-flex items-center justify-center"
                 style={{
                   border: "2px solid #000000",
                   outline: "2px solid #ffffff",
                   boxShadow: "3px 3px 0px #ffffff",
                 }}
               >
-                <Gamepad2 className="w-6 h-6" />
+                <Gamepad2 className="w-5 h-5 sm:w-6 sm:h-6" />
               </span>
-              <h1 className="comic-font-display text-2xl sm:text-3xl text-white tracking-wider leading-none">
+              <h1 className="comic-font-display text-xl sm:text-3xl text-white tracking-wider leading-none">
                 RYVEN STORE
               </h1>
             </motion.div>
 
-            <nav className="hidden md:flex items-center space-x-2">
-              <a
-                href="#games"
-                className="comic-font-mono text-xs font-bold uppercase px-3 py-1.5 text-white hover:bg-white hover:text-black transition-colors"
-                style={{ border: "2px solid transparent" }}
-              >
-                Games
-              </a>
-              <a
-                href="#why-us"
-                className="comic-font-mono text-xs font-bold uppercase px-3 py-1.5 text-white hover:bg-white hover:text-black transition-colors"
-              >
-                Mengapa Kami
-              </a>
-              <a
-                href="#testimonials"
-                className="comic-font-mono text-xs font-bold uppercase px-3 py-1.5 text-white hover:bg-white hover:text-black transition-colors"
-              >
-                Testimoni
-              </a>
-              <a
-                href="#contact"
-                className="comic-font-mono text-xs font-bold uppercase px-3 py-1.5 text-white hover:bg-white hover:text-black transition-colors"
-              >
-                Kontak
-              </a>
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center gap-2">
+              {storeNavLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="comic-font-mono text-xs font-bold uppercase px-3 py-1.5 text-white hover:bg-white hover:text-black transition-colors"
+                  style={{ border: "2px solid transparent" }}
+                >
+                  {item.label}
+                </a>
+              ))}
               <Link
                 href="/"
                 className="comic-font-mono text-xs font-bold uppercase px-3 py-1.5 bg-white text-black hover:bg-black hover:text-white transition-colors"
@@ -200,14 +204,88 @@ const RyvenStore = () => {
               </Link>
             </nav>
 
-            <Link
-              href="/"
-              className="md:hidden comic-font-mono text-xs font-bold uppercase px-2.5 py-1 bg-white text-black"
-              style={{ border: "2px solid #ffffff" }}
-            >
-              ← Bio Link
-            </Link>
+            {/* Mobile Nav Controls */}
+            <div className="flex items-center gap-2 md:hidden">
+              <Link
+                href="/"
+                className="comic-font-mono text-xs font-bold uppercase px-2.5 py-1.5 bg-white text-black"
+                style={{ border: "2px solid #ffffff" }}
+              >
+                ← Bio
+              </Link>
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-label="Toggle Store Menu"
+                aria-expanded={isMenuOpen}
+                className="comic-btn-icon p-2"
+              >
+                <div className="flex flex-col gap-1.5 w-5">
+                  <motion.span
+                    animate={{
+                      rotate: isMenuOpen ? 45 : 0,
+                      y: isMenuOpen ? 8 : 0,
+                    }}
+                    className="block h-0.5 origin-center"
+                    style={{ backgroundColor: "currentColor" }}
+                  />
+                  <motion.span
+                    animate={{
+                      opacity: isMenuOpen ? 0 : 1,
+                    }}
+                    className="block h-0.5"
+                    style={{ backgroundColor: "currentColor" }}
+                  />
+                  <motion.span
+                    animate={{
+                      rotate: isMenuOpen ? -45 : 0,
+                      y: isMenuOpen ? -8 : 0,
+                    }}
+                    className="block h-0.5 origin-center"
+                    style={{ backgroundColor: "currentColor" }}
+                  />
+                </div>
+              </button>
+            </div>
           </div>
+
+          {/* Mobile Dropdown Menu */}
+          <AnimatePresence>
+            {isMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="md:hidden mt-3"
+              >
+                <div className="comic-panel p-3">
+                  <div className="comic-font-mono text-xs font-bold uppercase px-2 pb-2 mb-2 border-b-2 border-white flex items-center justify-between text-white">
+                    <span>STORE // MENU</span>
+                    <span>★</span>
+                  </div>
+                  <div className="space-y-2">
+                    {storeNavLinks.map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center justify-between px-3 py-2 font-bold text-sm text-white bg-black hover:bg-white hover:text-black transition-colors"
+                        style={{ border: "2px solid #ffffff" }}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="comic-font-mono text-xs">
+                            [{item.code}]
+                          </span>
+                          <span>{item.label}</span>
+                        </span>
+                        <span className="comic-font-mono text-xs">▶</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </motion.header>
 
@@ -216,7 +294,7 @@ const RyvenStore = () => {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="py-16 sm:py-20 text-center px-4"
+        className="py-12 sm:py-20 text-center px-4"
       >
         <div className="container mx-auto max-w-3xl">
           <span
@@ -231,7 +309,7 @@ const RyvenStore = () => {
           </span>
 
           <motion.h2
-            className="comic-font-display text-5xl md:text-7xl text-white mb-5 tracking-wider leading-tight"
+            className="comic-font-display text-4xl sm:text-5xl md:text-7xl text-white mb-5 tracking-wider leading-tight"
             initial={{ scale: 0.92, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -240,8 +318,8 @@ const RyvenStore = () => {
             <span className="block mt-1">TERCEPAT &amp; TERMURAH</span>
           </motion.h2>
 
-          <div className="comic-speech-bubble inline-block px-5 py-3 mb-8 max-w-xl">
-            <p className="text-sm sm:text-base text-gray-200 font-medium">
+          <div className="comic-speech-bubble inline-block px-4 sm:px-5 py-3 mb-8 max-w-xl">
+            <p className="text-xs sm:text-base text-gray-200 font-medium">
               Dapatkan diamonds, UC, dan currency game favorit Anda dengan harga
               terbaik dan proses yang super cepat!
             </p>
@@ -254,7 +332,7 @@ const RyvenStore = () => {
           >
             <a
               href="#games"
-              className="comic-btn-white inline-block px-8 py-3.5 comic-font-display text-xl tracking-wider uppercase cursor-pointer"
+              className="comic-btn-white inline-block px-6 sm:px-8 py-3 sm:py-3.5 comic-font-display text-lg sm:text-xl tracking-wider uppercase cursor-pointer"
             >
               Top Up Sekarang →
             </a>
@@ -263,14 +341,14 @@ const RyvenStore = () => {
       </motion.section>
 
       {/* Games Section */}
-      <section id="games" className="py-16 px-4">
+      <section id="games" className="py-12 sm:py-16 px-4">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-10">
+          <div className="text-center mb-8 sm:mb-10">
             <span className="bg-white text-black comic-font-mono text-xs font-bold uppercase px-3 py-1 inline-block mb-3">
               PANEL 01 // CATALOG
             </span>
             <motion.h3
-              className="comic-font-display text-4xl sm:text-5xl text-white tracking-wider"
+              className="comic-font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-wider"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -281,7 +359,7 @@ const RyvenStore = () => {
           </div>
 
           {/* Game Selector */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
+          <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10">
             {Object.entries(games).map(([key, game]) => {
               const active = selectedGame === key
               return (
@@ -289,7 +367,7 @@ const RyvenStore = () => {
                   type="button"
                   key={key}
                   onClick={() => setSelectedGame(key)}
-                  className={`px-5 py-2.5 comic-font-mono text-xs sm:text-sm font-bold uppercase transition-all cursor-pointer ${
+                  className={`px-3.5 sm:px-5 py-2 sm:py-2.5 comic-font-mono text-xs sm:text-sm font-bold uppercase transition-all cursor-pointer ${
                     active ? "comic-btn-white" : "comic-btn-icon"
                   }`}
                 >
@@ -301,7 +379,7 @@ const RyvenStore = () => {
 
           {/* Game Packages */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
             key={selectedGame}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -366,7 +444,7 @@ const RyvenStore = () => {
               PANEL 02 // KEUNGGULAN
             </span>
             <motion.h3
-              className="comic-font-display text-4xl sm:text-5xl text-white tracking-wider"
+              className="comic-font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-wider"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -376,7 +454,7 @@ const RyvenStore = () => {
             </motion.h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={index}
@@ -453,7 +531,7 @@ const RyvenStore = () => {
               PANEL 03 // REVIEWS
             </span>
             <motion.h3
-              className="comic-font-display text-4xl sm:text-5xl text-white tracking-wider"
+              className="comic-font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-wider"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -463,7 +541,7 @@ const RyvenStore = () => {
             </motion.h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={index}
@@ -508,7 +586,7 @@ const RyvenStore = () => {
             PANEL 04 // SUPPORT
           </span>
           <motion.h3
-            className="comic-font-display text-4xl sm:text-5xl text-white mb-10 tracking-wider"
+            className="comic-font-display text-3xl sm:text-4xl md:text-5xl text-white mb-8 sm:mb-10 tracking-wider"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -517,12 +595,12 @@ const RyvenStore = () => {
             HUBUNGI KAMI
           </motion.h3>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
             <a
               href="https://wa.me/628991103457"
               target="_blank"
               rel="noopener noreferrer"
-              className="comic-card flex items-center space-x-3 px-6 py-3 font-bold uppercase text-sm"
+              className="comic-card flex items-center justify-center space-x-3 px-6 py-3 font-bold uppercase text-sm"
             >
               <MessageCircle className="w-5 h-5" />
               <span>WhatsApp</span>
@@ -531,7 +609,7 @@ const RyvenStore = () => {
               href="https://instagram.com/fikrinrirham"
               target="_blank"
               rel="noopener noreferrer"
-              className="comic-card flex items-center space-x-3 px-6 py-3 font-bold uppercase text-sm"
+              className="comic-card flex items-center justify-center space-x-3 px-6 py-3 font-bold uppercase text-sm"
             >
               <Instagram className="w-5 h-5" />
               <span>Instagram</span>
@@ -540,7 +618,7 @@ const RyvenStore = () => {
               href="https://t.me/Ry_ven"
               target="_blank"
               rel="noopener noreferrer"
-              className="comic-card flex items-center space-x-3 px-6 py-3 font-bold uppercase text-sm"
+              className="comic-card flex items-center justify-center space-x-3 px-6 py-3 font-bold uppercase text-sm"
             >
               <Send className="w-5 h-5" />
               <span>Telegram</span>

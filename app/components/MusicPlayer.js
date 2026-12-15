@@ -33,7 +33,7 @@ export default function MusicPlayer() {
     return (
         <audio
             ref={audioRef}
-            src="/music.mp3"
+            src="/Eisodus.mp3"
             preload="auto"
             style={{ display: "none" }}
         />

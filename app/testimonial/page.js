@@ -62,7 +62,7 @@ const ImagePreviewModal = ({ isOpen, src, alt, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="comic-btn-white absolute -top-4 -right-4 z-10 w-10 h-10 flex items-center justify-center font-bold text-xl cursor-pointer"
+            className="comic-btn-white absolute -top-3 -right-2 sm:-top-4 sm:-right-4 z-10 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center font-bold text-xl cursor-pointer"
             aria-label="Close"
           >
             ×
@@ -403,7 +403,7 @@ const TestimonialPage = () => {
 
       <div>
         {/* Hero Section */}
-        <section className="relative pt-28 pb-10 px-4">
+        <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-10 px-3.5 sm:px-4">
           <motion.div
             initial={{ opacity: 0, y: -18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -426,7 +426,7 @@ const TestimonialPage = () => {
               <FaStar className="text-xs" />
             </motion.div>
 
-            <h1 className="comic-font-display text-5xl md:text-7xl text-white mb-2 tracking-wider leading-none">
+            <h1 className="comic-font-display text-4xl sm:text-5xl md:text-7xl text-white mb-2 tracking-wider leading-none">
               RYVEN STORE
             </h1>
           </motion.div>
@@ -467,12 +467,12 @@ const TestimonialPage = () => {
         </section>
 
         {/* Grid */}
-        <section className="px-4 pb-16 max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-5 max-w-7xl mx-auto">
+        <section className="px-3.5 sm:px-4 pb-16 max-w-7xl mx-auto">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5 max-w-7xl mx-auto">
             <span className="bg-white text-black comic-font-mono text-xs font-bold uppercase px-3 py-1">
               PANEL 01 // TESTIMONIALS
             </span>
-            <span className="comic-font-display text-lg text-white tracking-wider">
+            <span className="comic-font-display text-base sm:text-lg text-white tracking-wider">
               TAP IMAGE TO ZOOM!
             </span>
           </div>
@@ -481,7 +481,7 @@ const TestimonialPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
           >
             {testimonials.map((t, i) => (
               <TestimonialCard
@@ -526,7 +526,7 @@ const TestimonialPage = () => {
                 Produk lainnya silahkan hubungi kontak dibawah ini
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <a
                   href="https://wa.me/628991103457"
                   target="_blank"

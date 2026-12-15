@@ -30,11 +30,15 @@ export default function Home() {
       {!loadingComplete ? (
         <Loading onLoadComplete={() => setLoadingComplete(true)} />
       ) : (
-        <div className="min-h-screen flex flex-col items-center justify-between px-4 pt-24 pb-8">
+        <div className="min-h-screen flex flex-col justify-between px-3.5 sm:px-6 pt-24 sm:pt-28 pb-6">
           <Header />
-          <div className="w-full max-w-md flex flex-col items-center">
-            <Profile />
-            <Links />
+          <div className="w-full max-w-md md:max-w-4xl mx-auto my-auto py-2 md:grid md:grid-cols-12 md:gap-6 lg:gap-8 md:items-start">
+            <div className="md:col-span-5">
+              <Profile />
+            </div>
+            <div className="md:col-span-7">
+              <Links />
+            </div>
           </div>
           <Footer />
           <MusicPlayer />

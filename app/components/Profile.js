@@ -43,24 +43,24 @@ const Profile = () => {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="w-full max-w-md comic-panel overflow-hidden"
+      className="w-full comic-panel overflow-hidden"
     >
       {/* Top Comic Caption Bar */}
-      <div className="bg-white text-black px-4 py-1.5 flex items-center justify-between comic-font-mono text-xs font-bold uppercase tracking-wider">
+      <div className="bg-white text-black px-3 sm:px-4 py-1.5 flex items-center justify-between comic-font-mono text-xs font-bold uppercase tracking-wider">
         <span>PANEL 01 // PROFILE</span>
         <span>★ ISSUE #01</span>
       </div>
 
       {/* Main Profile Panel */}
-      <div className="p-6 comic-halftone-panel bg-black text-white text-center">
+      <div className="p-4 sm:p-6 comic-halftone-panel bg-black text-white text-center">
         {/* Comic Portrait */}
         <div className="relative inline-block">
-          <div className="comic-avatar-frame w-24 h-24 overflow-hidden mx-auto">
+          <div className="comic-avatar-frame w-20 h-20 sm:w-24 sm:h-24 overflow-hidden mx-auto">
             <img
               src={imgSrc}
               alt="Fikri Profile"
               className="w-full h-full object-cover comic-avatar-img"
-              onError={() => setImgSrc("https://files.catbox.moe/zkhaik.jpg")}
+              onError={() => setImgSrc("https://files.catbox.moe/tmobkc.png")}
             />
           </div>
           <span
@@ -71,13 +71,13 @@ const Profile = () => {
               transform: "rotate(-6deg)",
             }}
           >
-            Owner
+            INK!
           </span>
         </div>
 
         {/* Name + Monochrome Verified */}
-        <h1 className="comic-font-display text-3xl text-white mt-4 flex items-center justify-center tracking-wider">
-          <span>Ryven</span>
+        <h1 className="comic-font-display text-2xl sm:text-3xl text-white mt-4 flex items-center justify-center tracking-wider">
+          <span>Fikri</span>
           <RiVerifiedBadgeFill
             className="inline text-white ml-1.5 text-lg"
             aria-label="Verified"
@@ -85,7 +85,7 @@ const Profile = () => {
         </h1>
 
         {/* Comic Speech Bubble Bio */}
-        <div className="comic-speech-bubble mt-4 px-4 py-2.5 mx-auto max-w-xs">
+        <div className="comic-speech-bubble mt-4 px-3.5 sm:px-4 py-2.5 mx-auto max-w-xs">
           <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
             Hi! Thanks for visiting my personal website.
           </p>
@@ -104,7 +104,7 @@ const Profile = () => {
         </div>
 
         {/* Social Icon Buttons */}
-        <div className="flex justify-center gap-3 mt-5">
+        <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mt-5">
           {socials.map((item) => (
             <a
               key={item.name}
@@ -113,7 +113,7 @@ const Profile = () => {
               rel="noopener noreferrer"
               aria-label={item.name}
               title={item.name}
-              className="comic-btn-icon w-10 h-10 flex items-center justify-center"
+              className="comic-btn-icon w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center"
             >
               {item.icon}
             </a>

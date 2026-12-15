@@ -233,7 +233,7 @@ export default function DonatePage() {
 
         <div>
           {/* ── Hero Section ── */}
-          <section className="relative pt-28 pb-6 px-4">
+          <section className="relative pt-24 sm:pt-28 pb-6 px-3.5 sm:px-4">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -258,7 +258,7 @@ export default function DonatePage() {
               </motion.div>
 
               {/* Title */}
-              <h1 className="comic-font-display text-6xl md:text-7xl text-white mb-3 tracking-wider leading-none">
+              <h1 className="comic-font-display text-5xl sm:text-6xl md:text-7xl text-white mb-3 tracking-wider leading-none">
                 {glitchText}
               </h1>
 
@@ -275,7 +275,7 @@ export default function DonatePage() {
           </section>
 
           {/* ── Main Content ── */}
-          <section className="px-4 pb-12 max-w-2xl mx-auto">
+          <section className="px-3.5 sm:px-4 pb-12 max-w-2xl md:max-w-3xl mx-auto">
             {/* Video Player Comic Panel */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}

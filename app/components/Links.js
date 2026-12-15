@@ -49,17 +49,17 @@ const Links = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.1 }}
-      className="w-full max-w-md mt-6"
+      className="w-full mt-6 md:mt-0"
     >
       {/* Comic Section Header */}
-      <div className="flex items-center justify-between mb-3 px-0.5">
+      <div className="flex items-center justify-between gap-2 mb-3 px-0.5">
         <span
           className="bg-white text-black px-2.5 py-1 comic-font-mono text-xs font-bold uppercase tracking-wider"
           style={{ border: "2px solid #ffffff" }}
         >
           PANEL 02 // LINKS
         </span>
-        <span className="comic-font-display text-base text-white tracking-wider">
+        <span className="comic-font-display text-sm sm:text-base text-white tracking-wider">
           SELECT ACTION!
         </span>
       </div>
@@ -70,10 +70,10 @@ const Links = () => {
           <Link
             key={link.code}
             href={link.url}
-            className="comic-card flex items-center justify-between p-3.5 cursor-pointer"
+            className="comic-card flex items-center justify-between p-3 sm:p-3.5 cursor-pointer"
           >
             <div className="flex items-center space-x-3 w-full min-w-0">
-              <div className="comic-card-icon w-11 h-11 flex items-center justify-center flex-shrink-0">
+              <div className="comic-card-icon w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center flex-shrink-0">
                 {link.icon}
               </div>
 

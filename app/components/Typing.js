@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 
-const TITLE_WORDS = ["Ryven", "Ryzen"]
+const TITLE_WORDS = ["Ryven", "Bio Link"]
 
 export function useTypewriterWords(
   words = TITLE_WORDS,
