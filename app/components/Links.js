@@ -5,7 +5,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { HiArrowRight, HiOutlineChat } from "react-icons/hi"
 import { LuBotMessageSquare } from "react-icons/lu"
-import { BiSolidDonateHeart } from "react-icons/bi"
 import { IoLogoDiscord } from "react-icons/io5"
 
 const links = [
@@ -32,14 +31,6 @@ const links = [
     description: "Coming Soon!",
     url: "/404",
     icon: <IoLogoDiscord className="w-5 h-5" />,
-  },
-  {
-    code: "04",
-    badge: "OPEN",
-    title: "Donate",
-    description: "Support us Development.",
-    url: "/donate",
-    icon: <BiSolidDonateHeart className="w-5 h-5" />,
   },
 ]
 

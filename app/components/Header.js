@@ -11,30 +11,14 @@ const Header = () => {
   const pathname = usePathname()
 
   const navLinks = [
-    { href: "/", code: "01", label: "Home", mobileLabel: "Home" },
-    {
-      href: "/testimonial",
-      code: "02",
-      label: "Testimoni",
-      mobileLabel: "Testimoni & Reputasi",
-    },
-    { href: "/donate", code: "03", label: "Donasi", mobileLabel: "Donasi" },
-    { href: "/topup", code: "04", label: "Store", mobileLabel: "Ryven Store" },
+    { href: "/", code: "01", label: "Home" },
+    { href: "/testimonial", code: "02", label: "Testimoni & Reputasi" },
+    { href: "/donate", code: "03", label: "Donate" },
   ]
 
   useEffect(() => {
     setIsOpen(false)
   }, [pathname])
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsOpen(false)
-      }
-    }
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
 
   const menuVariants = {
     initial: { opacity: 0, y: -12 },
@@ -73,40 +57,8 @@ const Header = () => {
             </Link>
           </motion.div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-2.5">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`comic-font-mono text-xs font-bold uppercase px-3 py-1.5 transition-all ${
-                    isActive
-                      ? "bg-white text-black"
-                      : "bg-black text-white hover:bg-white hover:text-black"
-                  }`}
-                  style={
-                    isActive
-                      ? {
-                          border: "2px solid #000000",
-                          outline: "2px solid #ffffff",
-                          boxShadow: "3px 3px 0px #ffffff",
-                        }
-                      : {
-                          border: "2px solid #ffffff",
-                        }
-                  }
-                >
-                  <span className="opacity-70 mr-1.5">[{link.code}]</span>
-                  <span>{link.label}</span>
-                </Link>
-              )
-            })}
-          </div>
-
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex items-center md:hidden">
+          {/* 3-Line Menu Button (Desktop & Mobile) */}
+          <div className="flex items-center">
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
@@ -143,7 +95,7 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Chapters Dropdown Menu (Desktop & Mobile) */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -151,9 +103,9 @@ const Header = () => {
               animate="animate"
               exit="exit"
               variants={menuVariants}
-              className="md:hidden max-w-5xl mx-auto mt-3"
+              className="max-w-5xl mx-auto mt-3 flex justify-end"
             >
-              <div className="comic-panel p-3">
+              <div className="comic-panel p-3 w-full md:w-80">
                 <div className="comic-font-mono text-xs font-bold uppercase px-2 pb-2 mb-2 border-b-2 border-white flex items-center justify-between text-white">
                   <span>CHAPTERS // MENU</span>
                   <span>★</span>
@@ -177,7 +129,7 @@ const Header = () => {
                           <span className="comic-font-mono text-xs">
                             [{link.code}]
                           </span>
-                          <span>{link.mobileLabel}</span>
+                          <span>{link.label}</span>
                         </span>
                         <span className="comic-font-mono text-xs">
                           {isActive ? "★" : "▶"}
