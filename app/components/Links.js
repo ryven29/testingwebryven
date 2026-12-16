@@ -18,7 +18,6 @@ const links = [
   },
   {
     code: "02",
-    badge: "SOON",
     title: "WhatsApp Channels",
     description: "Coming Soon!",
     url: "/404",
@@ -26,7 +25,6 @@ const links = [
   },
   {
     code: "03",
-    badge: "SOON",
     title: "Discord Server",
     description: "Coming Soon!",
     url: "/404",

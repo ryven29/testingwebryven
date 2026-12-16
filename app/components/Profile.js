@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { FaInstagram, FaTiktok, FaGithub, FaWhatsapp, FaDiscord } from "react-icons/fa"
 import { RiVerifiedBadgeFill } from "react-icons/ri"
 
-const tags = ["#Coding", "#Gaming", "#Alone", "#Music"]
+const tags = ["#Coding", "#Gaming", "#Story", "#Music"]
 
 const socials = [
   {
@@ -58,9 +58,9 @@ const Profile = () => {
           <div className="comic-avatar-frame w-20 h-20 sm:w-24 sm:h-24 overflow-hidden mx-auto">
             <img
               src={imgSrc}
-              alt="Fikri Profile"
+              alt="Ryven"
               className="w-full h-full object-cover comic-avatar-img"
-              onError={() => setImgSrc("https://files.catbox.moe/tmobkc.png")}
+              onError={() => setImgSrc("https://files.catbox.moe/zkhaik.jpg")}
             />
           </div>
           <span
@@ -71,13 +71,13 @@ const Profile = () => {
               transform: "rotate(-6deg)",
             }}
           >
-            INK!
+            INFJ
           </span>
         </div>
 
         {/* Name + Monochrome Verified */}
         <h1 className="comic-font-display text-2xl sm:text-3xl text-white mt-4 flex items-center justify-center tracking-wider">
-          <span>Fikri</span>
+          <span>Ryven</span>
           <RiVerifiedBadgeFill
             className="inline text-white ml-1.5 text-lg"
             aria-label="Verified"
@@ -87,7 +87,7 @@ const Profile = () => {
         {/* Comic Speech Bubble Bio */}
         <div className="comic-speech-bubble mt-4 px-3.5 sm:px-4 py-2.5 mx-auto max-w-xs">
           <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
-            Hi! Thanks for visiting my personal website.
+            Life as Kadang kiding
           </p>
         </div>
 

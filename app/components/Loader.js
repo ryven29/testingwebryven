@@ -60,7 +60,7 @@ const Loading = ({ onLoadComplete }) => {
             RYVEN
           </p>
           <p className="comic-font-mono text-xs text-white uppercase mt-1">
-            Bio Link Edition
+            Welcome User!
           </p>
         </div>
 

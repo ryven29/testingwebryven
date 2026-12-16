@@ -16,7 +16,7 @@ const Footer = () => {
         <PiStarFourFill className="text-white text-xs" />
       </div>
       <p className="comic-font-mono text-xs mt-3 text-white opacity-75">
-        — TO BE CONTINUED —
+        — Thank you for visiting —
       </p>
     </footer>
   )
