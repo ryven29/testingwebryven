@@ -2,8 +2,16 @@
 
 import React, { useState } from "react"
 import { motion } from "framer-motion"
-import { FaInstagram, FaTiktok, FaGithub, FaWhatsapp, FaDiscord } from "react-icons/fa"
+import {
+  FaInstagram,
+  FaTiktok,
+  FaGithub,
+  FaWhatsapp,
+  FaDiscord,
+  FaMusic,
+} from "react-icons/fa"
 import { RiVerifiedBadgeFill } from "react-icons/ri"
+import { getActiveLyricLine } from "../data/unethicalLyrics"
 
 const tags = ["#Coding", "#Gaming", "#Story", "#Music"]
 
@@ -35,8 +43,14 @@ const socials = [
   },
 ]
 
-const Profile = () => {
+const Profile = ({
+  musicState = { isLoaded: false, isPlaying: false, currentTime: 0 },
+}) => {
   const [imgSrc, setImgSrc] = useState("https://files.catbox.moe/tmobkc.png")
+
+  const isMusicActive = Boolean(musicState?.isLoaded && musicState?.isPlaying)
+  const currentTime = musicState?.currentTime || 0
+  const activeLine = isMusicActive ? getActiveLyricLine(currentTime) : null
 
   return (
     <motion.section
@@ -84,11 +98,50 @@ const Profile = () => {
           />
         </h1>
 
-        {/* Comic Speech Bubble Bio */}
-        <div className="comic-speech-bubble mt-4 px-3.5 sm:px-4 py-2.5 mx-auto max-w-xs">
-          <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
-            Life as Kadang kiding
-          </p>
+        {/* Comic Speech Bubble Bio / Synced Music Lyrics */}
+        <div className="comic-speech-bubble mt-4 px-3.5 sm:px-4 py-2.5 mx-auto max-w-sm">
+          {!isMusicActive ? (
+            <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
+              Life as Kadang kiding
+            </p>
+          ) : activeLine ? (
+            <div>
+              <p className="text-xs sm:text-sm leading-relaxed">
+                {activeLine.words.map((word, idx) => {
+                  const isReached = currentTime >= word.time
+                  const nextWord = activeLine.words[idx + 1]
+                  const isCurrent =
+                    isReached && (!nextWord || currentTime < nextWord.time)
+
+                  return (
+                    <React.Fragment key={`${activeLine.start}-${idx}`}>
+                      <span
+                        className={
+                          isCurrent
+                            ? "font-bold text-white underline"
+                            : isReached
+                            ? "font-bold text-gray-200"
+                            : "font-normal text-gray-400"
+                        }
+                      >
+                        {word.text}
+                      </span>
+                      {idx < activeLine.words.length - 1 ? " " : ""}
+                    </React.Fragment>
+                  )
+                })}
+              </p>
+              <p className="comic-font-mono text-xs text-gray-400 mt-1.5 flex items-center justify-center gap-1.5">
+                <FaMusic className="text-white" style={{ fontSize: "10px" }} />
+                <span>Unethical - Faouzia</span>
+              </p>
+            </div>
+          ) : (
+            <p className="text-xs sm:text-sm font-bold text-white leading-snug inline-flex items-center justify-center gap-2 flex-wrap">
+              <FaMusic className="text-white flex-shrink-0" style={{ fontSize: "11px" }} />
+              <span>Started Playing - Unethical - Faouzia</span>
+            </p>
+          )}
         </div>
 
         {/* Comic Tag Stickers */}

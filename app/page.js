@@ -12,6 +12,11 @@ import { DocumentTitleTyper } from "./components/Typing"
 
 export default function Home() {
   const [loadingComplete, setLoadingComplete] = useState(false)
+  const [musicState, setMusicState] = useState({
+    isLoaded: false,
+    isPlaying: false,
+    currentTime: 0,
+  })
 
   useEffect(() => {
     const handleContextMenu = (event) => {
@@ -34,14 +39,14 @@ export default function Home() {
           <Header />
           <div className="w-full max-w-md md:max-w-4xl mx-auto my-auto py-2 md:grid md:grid-cols-12 md:gap-6 lg:gap-8 md:items-start">
             <div className="md:col-span-5">
-              <Profile />
+              <Profile musicState={musicState} />
             </div>
             <div className="md:col-span-7">
               <Links />
             </div>
           </div>
           <Footer />
-          <MusicPlayer />
+          <MusicPlayer onStateChange={setMusicState} />
         </div>
       )}
     </main>
