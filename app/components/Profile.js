@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import {
   FaInstagram,
@@ -47,10 +47,17 @@ const Profile = ({
   musicState = { isLoaded: false, isPlaying: false, currentTime: 0 },
 }) => {
   const [imgSrc, setImgSrc] = useState("https://files.catbox.moe/tmobkc.png")
+  const [hasShownLyrics, setHasShownLyrics] = useState(false)
 
   const isMusicActive = Boolean(musicState?.isLoaded && musicState?.isPlaying)
   const currentTime = musicState?.currentTime || 0
   const activeLine = isMusicActive ? getActiveLyricLine(currentTime) : null
+
+  useEffect(() => {
+    if (isMusicActive && activeLine && !hasShownLyrics) {
+      setHasShownLyrics(true)
+    }
+  }, [isMusicActive, activeLine, hasShownLyrics])
 
   return (
     <motion.section
@@ -136,11 +143,21 @@ const Profile = ({
                 <span>Unethical - Faouzia</span>
               </p>
             </div>
-          ) : (
+          ) : !hasShownLyrics ? (
             <p className="text-xs sm:text-sm font-bold text-white leading-snug inline-flex items-center justify-center gap-2 flex-wrap">
               <FaMusic className="text-white flex-shrink-0" style={{ fontSize: "11px" }} />
               <span>Started Playing - Unethical - Faouzia</span>
             </p>
+          ) : (
+            <div>
+              <p className="comic-font-mono text-sm font-bold tracking-widest text-white">
+                • • •
+              </p>
+              <p className="comic-font-mono text-xs text-gray-400 mt-1 flex items-center justify-center gap-1.5">
+                <FaMusic className="text-white" style={{ fontSize: "10px" }} />
+                <span>Unethical - Faouzia</span>
+              </p>
+            </div>
           )}
         </div>
 
